@@ -27,4 +27,44 @@ public class Objeto {
     @Column(columnDefinition = "LONGTEXT")
     private String descripcion;
 
+    private int precio;
+
+    protected Objeto(){}
+
+    public Objeto(String nombre, TipoObjeto tipo, BigDecimal peso, String descripcion, int precio) {
+        this.nombre = nombre;
+        this.tipo = tipo;
+        this.peso = peso;
+        this.descripcion = descripcion;
+        this.precio = precio;
+    }
+
+    public Integer getId() {
+        return id;
+    }
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public TipoObjeto getTipo() {
+        return tipo;
+    }
+
+    public BigDecimal getPeso() {
+        return peso;
+    }
+
+    public String getDescripcion() {
+        return descripcion;
+    }
+
+    public int getPrecio() {
+        return precio;
+    }
+
+    @Override
+    public String toString(){
+        return id +" | "+ nombre+" | "+tipo+" | "+precio +"monedas";
+    }
 }

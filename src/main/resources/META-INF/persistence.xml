@@ -11,6 +11,8 @@
         <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
 
         <!-- Entidades gestionadas -->
+        <class>modelo.Objeto</class>
+        <class>modelo.Jugador</class>
 
 
         <properties>
