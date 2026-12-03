@@ -7,7 +7,7 @@ import util.JPAUtil;
 import java.util.List;
 
 public class GestorObjetos {
-
+//===================================================================================================================================================================================================================
     public boolean registrarObjetos(List<Objeto> objetos){
         boolean correcto = false;
         try (EntityManager em = JPAUtil.getEntityManager()) {
@@ -33,14 +33,18 @@ public class GestorObjetos {
         return correcto;
     }
 
+    //===================================================================================================================================================================================================================
+
     public Objeto buscarObjetoPorNombre(String nombre){
-
+        Objeto objeto = null;
         try(EntityManager em = JPAUtil.getEntityManager()){
-
-            Objeto objeto = em
-                    .createQuery("SELECT obj FROM Objeto obj WHERE obj.nombre = :nombre", Objeto.class)
-                    .setParameter("nombre", nombre).getSingleResult();
+            objeto = em
+                    .createQuery("SELECT obj FROM Objeto obj WHERE obj.nombre = ?1", Objeto.class)
+                    .setParameter(1, nombre).getSingleResult();
+        } catch (PersistenceException e) {
+            System.out.println(e.getMessage());
         }
+        return objeto;
     }
 
 }
